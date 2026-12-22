@@ -15,6 +15,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip project archive
+        run: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Unzipping $ZIP_FILE..."
+          unzip -o "$ZIP_FILE" -x ".github/*"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
